@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "impolicyhub"
+version = "0.2.3"
+description = "Lightweight canonical policy server for RoboOrchard evaluators"
+readme = "README.md"
+authors = [{ name = "The RoboOrchard Team" }]
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["numpy", "websockets>15.0"]
+
+[project.optional-dependencies]
+test = [
+    "build>=1",
+    "numpy>=1.24",
+    "pillow",
+    "pydantic>=2",
+    "pytest>=8",
+    "pyyaml",
+    "requests",
+    "scipy",
+]
+
+[tool.setuptools.packages.find]
+include = ["impolicyhub*"]
+
+[tool.setuptools.package-data]
+impolicyhub = ["py.typed"]
+"impolicyhub.policy.molmoact2" = ["install.sh", "start.sh", "pyproject.toml", "uv.lock", "README.md"]
+"impolicyhub.policy.dummy" = ["README.md"]
+"impolicyhub.policy.pi05" = [
+    "configs/*.yaml",
+    "install.sh",
+    "runtime_common.sh",
+    "start.sh",
+    "README.md",
+]
+"impolicyhub.policy.dream1" = ["config.yaml", "setup.sh", "start.sh", "pyproject.toml", "uv.lock", "README.md"]
+"impolicyhub.policy.groot" = ["configs/*.yaml", "install.sh", "start.sh", "README.md"]
+"impolicyhub.policy.cosmos_edge" = ["install.sh", "start.sh", "README.md"]
+
+[tool.pyright]
+typeCheckingMode = "basic"
+extraPaths = [".", "tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 79
+indent-width = 4
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "TID", "D", "Q", "W", "N"]
+# Follow RoboOrchard Lab's docstring conventions without adding boilerplate.
+ignore = [
+    "D100", "D101", "D102", "D103", "D104", "D105", "D107",
+    "D202", "D301", "D417",
+]
+
+[tool.ruff.lint.isort]
+no-lines-before = ["future", "standard-library"]
+combine-as-imports = true
+force-wrap-aliases = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.flake8-quotes]
+avoid-escape = false
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]

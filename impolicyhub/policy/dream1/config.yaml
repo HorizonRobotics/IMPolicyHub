@@ -1,0 +1,12 @@
+policy: dream1
+tool_frame: policyhub
+checkpoint: dreamlabs/dream-1-beta
+urdf: null  # Required: set the PiperX URDF path here or in --model-yaml.
+execution_s: 0.2
+replan_mode: full_chunk
+tracking_stall_s: 1.0
+tracking_max_error_rad: 0.5
+tracking_max_error_m: 0.05
+timeout_ms: 15000
+session_expiry_retries: 2
+ik_solve: tick

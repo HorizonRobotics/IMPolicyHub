@@ -1,0 +1,13 @@
+embodiment_type: panda_droid
+open_loop_horizon: 15
+language_key: annotation.language.language_instruction
+# Use the observed gripper base_link position directly, as in RoboLab.
+eef_droid_rotation_correction: true
+video_map:
+  exterior_image_1_left: ext2_camera
+  wrist_image_left: wrist_camera
+arms:
+  - manipulator_slot: single_arm
+    arm_key: joint_position
+    gripper_key: gripper_position
+    eef_key: eef_9d

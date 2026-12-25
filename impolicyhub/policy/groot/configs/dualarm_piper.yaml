@@ -1,0 +1,14 @@
+embodiment_type: dualarm_piper
+open_loop_horizon: 30
+language_key: annotation.task_index
+video_map:
+  static_camera: base
+  left_hand_camera: left_wrist
+  right_hand_camera: right_wrist
+arms:
+  - manipulator_slot: left_arm
+    arm_key: left_joint_pos
+    gripper_key: left_gripper_pos
+  - manipulator_slot: right_arm
+    arm_key: right_joint_pos
+    gripper_key: right_gripper_pos

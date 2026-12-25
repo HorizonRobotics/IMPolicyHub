@@ -1,0 +1,7 @@
+# Canonical Panda DROID observations -> joint-position checkpoint inputs.
+# ext2_camera corresponds to env_right; ext1_camera is not used by this model.
+state_path: [state]
+prompt_path: [prompt]
+camera_paths:
+  ext2_camera: [external]
+  wrist_camera: [wrist]

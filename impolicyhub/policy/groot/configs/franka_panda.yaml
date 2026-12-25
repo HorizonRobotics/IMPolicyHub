@@ -1,0 +1,10 @@
+embodiment_type: franka_panda
+language_key: annotation.task_index
+video_map:
+  ext1_camera: ext1_camera
+  ext2_camera: ext2_camera
+  wrist_camera: wrist_camera
+arms:
+  - manipulator_slot: single_arm
+    arm_key: joint_pos
+    gripper_key: gripper_pos

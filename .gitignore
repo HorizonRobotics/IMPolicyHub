@@ -1,0 +1,26 @@
+# Local environments and model downloads
+.venv*/
+.runtime/
+.env
+.env.*
+checkpoints/
+weights/
+*.safetensors
+*.pt
+*.pth
+
+# Python tooling and build outputs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+
+# Local run artifacts
+logs/
+*.log
